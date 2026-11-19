@@ -231,3 +231,60 @@
 
 </body>
 </html>
+<style>
+    .qsl-preview { position: relative; max-width: 560px; margin: 1.5rem auto; border-radius: 14px; overflow: hidden; border: 3px solid #38bdf8; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7); background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); aspect-ratio: 16 / 10; }
+    .qsl-preview img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(0.72); }
+    .qsl-overlay { position: absolute; inset: 0; padding: 1.4rem; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(to top, rgba(2, 6, 23, 0.9) 0%, rgba(2, 6, 23, 0.2) 50%, rgba(2, 6, 23, 0.75) 100%); }
+    .qsl-top { display: flex; justify-content: space-between; align-items: flex-start; }
+    .qsl-call { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 900; color: #ffffff; letter-spacing: 3px; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9); margin: 0; }
+    .qsl-badge { background: #fbbf24; color: #0f172a; font-weight: 800; font-size: 0.75rem; padding: 4px 10px; border-radius: 6px; text-transform: uppercase; }
+    .qsl-bottom { display: flex; justify-content: space-between; align-items: flex-end; font-size: 0.85rem; color: #e2e8f0; border-top: 1px solid rgba(255, 255, 255, 0.25); padding-top: 0.6rem; }
+    .qsl-gallery-box { background: rgba(15, 23, 42, 0.65); border: 1px dashed rgba(148, 163, 184, 0.3); border-radius: 12px; padding: 1.2rem; text-align: center; }
+    .qsl-empty { padding: 2rem 1rem; color: #94a3b8; font-size: 0.9rem; font-style: italic; }
+</style>
+
+<div class="card" id="qsl">
+    <h2>✉️ Cartolina QSL &amp; Raccolta Collegamenti</h2>
+    <p>
+        Confermo volentieri tutti i collegamenti QRP, CW, FT8 e SSB, oltre ai rapporti di ascolto (SWL), 
+        tramite <strong>eQSL.cc</strong>, <strong>LoTW</strong>, <strong>QRZ Logbook</strong> e cartolina diretta.
+    </p>
+
+    <div class="qsl-preview">
+        <img src="balcone-apuane.jpg" alt="Cartolina QSL Alpi Apuane" onerror="this.style.display='none';">
+        <div class="qsl-overlay">
+            <div class="qsl-top">
+                <div>
+                    <div style="font-size: 0.75rem; letter-spacing: 2px; color: #38bdf8; font-weight: 700;">OFFICIAL QSL CARD • ITALY</div>
+                    <h3 class="qsl-call">[TUO NOMINATIVO]</h3>
+                </div>
+                <span class="qsl-badge">JN54 • QRP</span>
+            </div>
+            <div class="qsl-bottom">
+                <span>🏔️ Vista Alpi Apuane • Toscana</span>
+                <span>CW QRP • FT8 • SSB</span>
+            </div>
+        </div>
+    </div>
+    <p style="text-align: center; font-size: 0.85rem; color: #94a3b8; margin-top: -0.8rem; margin-bottom: 1.8rem;">
+        <em>Anteprima automatica della mia cartolina QSL (si completerà caricando la foto delle Apuane).</em>
+    </p>
+
+    <div class="grid-2">
+        <div class="qsl-gallery-box">
+            <h3>📥 QSL Ricevute (RX / DX)</h3>
+            <div class="qsl-empty">
+                Nessuna cartolina ancora caricata.<br>
+                Qui inserirò le immagini delle QSL più belle ricevute dai miei collegamenti e ascolti SWL!
+            </div>
+        </div>
+
+        <div class="qsl-gallery-box">
+            <h3>📤 QSL Inviate (TX / SWL)</h3>
+            <div class="qsl-empty">
+                Registro in preparazione.<br>
+                Qui raccoglierò le conferme inviate alle stazioni collegate in CW QRP, FT8 e fonia.
+            </div>
+        </div>
+    </div>
+</div>
