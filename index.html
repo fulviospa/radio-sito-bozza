@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stazione QRP, CW, FT8 &amp; SDR • Vista Alpi Apuane (Stand-By)</title>
+    <title>Stazione QRP, CW, FT8 &amp; SWL/SDR • Vista Alpi Apuane</title>
     <style>
         :root {
             --bg-dark: #060b19;
             --bg-gradient: radial-gradient(circle at 50% 0%, #172554 0%, #060b19 60%);
-            --card-bg: rgba(15, 23, 42, 0.82);
+            --card-bg: rgba(15, 23, 42, 0.84);
             --card-border: rgba(56, 189, 248, 0.22);
             --text-main: #f1f5f9;
             --text-muted: #94a3b8;
@@ -20,37 +20,37 @@
         * { box-sizing: border-box; scroll-behavior: smooth; }
         body { font-family: 'Segoe UI', system-ui, sans-serif; background-color: var(--bg-dark); background-image: var(--bg-gradient); color: var(--text-main); margin: 0; padding: 0; line-height: 1.65; }
         .standby-bar { background: linear-gradient(90deg, #92400e, #d97706, #92400e); color: #fffbeb; text-align: center; padding: 8px 16px; font-size: 0.82rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
-        nav { background: rgba(6, 11, 25, 0.88); border-bottom: 1px solid rgba(56, 189, 248, 0.15); position: sticky; top: 0; z-index: 100; padding: 0.8rem 1rem; }
-        nav ul { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; }
-        nav a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; font-weight: 600; }
+        nav { background: rgba(6, 11, 25, 0.9); border-bottom: 1px solid rgba(56, 189, 248, 0.15); position: sticky; top: 0; z-index: 100; padding: 0.8rem 1rem; }
+        nav ul { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; gap: 1.1rem; flex-wrap: wrap; }
+        nav a { color: var(--text-muted); text-decoration: none; font-size: 0.88rem; font-weight: 600; }
         nav a:hover { color: var(--accent-blue); }
-        header { padding: 3.5rem 1.5rem 2.8rem; text-align: center; border-bottom: 1px solid rgba(56, 189, 248, 0.2); }
+        header { padding: 3.2rem 1.5rem 2.6rem; text-align: center; border-bottom: 1px solid rgba(56, 189, 248, 0.2); }
         .status-pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(52, 211, 153, 0.4); color: var(--accent-emerald); padding: 5px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; margin-bottom: 1rem; }
         .led-dot { width: 9px; height: 9px; background-color: var(--accent-emerald); border-radius: 50%; box-shadow: 0 0 8px var(--accent-emerald); }
         .callsign { font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 900; letter-spacing: 4px; margin: 0; color: var(--accent-blue); }
         .morse-line { font-family: 'Courier New', monospace; color: var(--accent-amber); font-size: 1.05rem; letter-spacing: 4px; margin-top: 0.4rem; }
         .subtitle { font-size: 1.15rem; color: var(--text-muted); max-width: 680px; margin: 0.8rem auto 0; }
         .badges { margin-top: 1.5rem; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
-        .badge { background: rgba(30, 41, 59, 0.8); border: 1px solid var(--card-border); color: var(--accent-blue); padding: 6px 14px; border-radius: 8px; font-size: 0.88rem; font-weight: 600; }
+        .badge { background: rgba(30, 41, 59, 0.8); border: 1px solid var(--card-border); color: var(--accent-blue); padding: 6px 14px; border-radius: 8px; font-size: 0.86rem; font-weight: 600; }
         .badge.cw { border-color: rgba(251, 191, 36, 0.4); color: var(--accent-amber); }
         .badge.qrp { border-color: rgba(52, 211, 153, 0.4); color: var(--accent-emerald); }
-        .qrz-btn { display: inline-block; margin-top: 1.6rem; padding: 11px 24px; border-radius: 10px; background: rgba(30, 41, 59, 0.6); border: 1px dashed #64748b; color: #94a3b8; font-weight: 600; font-size: 0.92rem; }
+        .qrz-btn { display: inline-block; margin-top: 1.5rem; padding: 11px 24px; border-radius: 10px; background: rgba(30, 41, 59, 0.6); border: 1px dashed #64748b; color: #94a3b8; font-weight: 600; font-size: 0.92rem; }
         .container { max-width: 1040px; margin: 2.5rem auto; padding: 0 1.5rem; }
         .card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 2rem; margin-bottom: 2rem; box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.6); }
         h2 { color: #ffffff; font-size: 1.35rem; margin-top: 0; margin-bottom: 1.2rem; padding-bottom: 0.7rem; border-bottom: 1px solid rgba(148, 163, 184, 0.15); }
-        h3 { color: var(--accent-blue); font-size: 1.05rem; margin-top: 0; margin-bottom: 0.8rem; text-transform: uppercase; }
+        h3 { color: var(--accent-blue); font-size: 1.02rem; margin-top: 0; margin-bottom: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; }
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem; }
         @media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } }
         .bio-placeholder { background: rgba(15, 23, 42, 0.6); border-left: 3px solid var(--accent-blue); padding: 1rem 1.2rem; border-radius: 0 8px 8px 0; margin-top: 1rem; color: #cbd5e1; font-style: italic; }
         ul.gear-list { list-style: none; padding: 0; margin: 0; }
-        ul.gear-list li { padding: 11px 0; border-bottom: 1px solid rgba(148, 163, 184, 0.12); display: flex; flex-direction: column; gap: 2px; }
+        ul.gear-list li { padding: 11px 0; border-bottom: 1px solid rgba(148, 163, 184, 0.12); display: flex; flex-direction: column; gap: 3px; }
         ul.gear-list li:last-child { border-bottom: none; padding-bottom: 0; }
         ul.gear-list strong { color: #f8fafc; font-size: 1rem; }
         ul.gear-list span { color: var(--text-muted); font-size: 0.92rem; }
-        .photo-card { background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 12px; overflow: hidden; }
-        .photo-wrapper img { width: 100%; height: 270px; object-fit: cover; display: block; }
-        .photo-placeholder { height: 270px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem; text-align: center; color: #64748b; background: #0b1324; }
-        .photo-caption { padding: 1rem 1.2rem; font-size: 0.92rem; color: var(--text-muted); border-top: 1px solid rgba(148, 163, 184, 0.15); }
+        .photo-card { background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 12px; overflow: hidden; margin-top: 1rem; }
+        .photo-wrapper img { width: 100%; height: 250px; object-fit: cover; display: block; }
+        .photo-placeholder { height: 250px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem; text-align: center; color: #64748b; background: #0b1324; }
+        .photo-caption { padding: 0.9rem 1.1rem; font-size: 0.9rem; color: var(--text-muted); border-top: 1px solid rgba(148, 163, 184, 0.15); }
         .photo-caption strong { color: #f8fafc; display: block; margin-bottom: 3px; }
         .project-item { background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(148, 163, 184, 0.18); border-radius: 12px; padding: 1.3rem; margin-bottom: 1rem; }
         .project-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 0.5rem; }
@@ -79,24 +79,25 @@
 <nav>
     <ul>
         <li><a href="#bio">La Mia Bio</a></li>
+        <li><a href="#swl">Stazione SWL &amp; SDR</a></li>
         <li><a href="#postazioni">Sale Radio</a></li>
-        <li><a href="#attrezzatura">Attrezzatura</a></li>
-        <li><a href="#galleria">Foto</a></li>
-        <li><a href="#progetti">Progetti</a></li>
+        <li><a href="#attrezzatura">Palmari &amp; Accessori</a></li>
+        <li><a href="#galleria">Foto Shack</a></li>
+        <li><a href="#progetti">Progetti &amp; VNA</a></li>
         <li><a href="#qsl">Cartoline QSL</a></li>
     </ul>
 </nav>
 
 <header>
-    <div class="status-pill"><span class="led-dot"></span> RX / SWL &amp; CW Training Attivo</div>
+    <div class="status-pill"><span class="led-dot"></span> Stazione SWL / SDR &amp; CW Training Attiva</div>
     <h1 class="callsign">[TUO NOMINATIVO]</h1>
     <div class="morse-line">-.-. --.- &nbsp; -.-. --.- &nbsp; -.. . &nbsp; QRP</div>
-    <p class="subtitle">Stazione CW QRP, FT8, SSB Voice &amp; SDR • Ai piedi delle Alpi Apuane (Toscana)</p>
+    <p class="subtitle">Stazione CW QRP, FT8, SSB Voice &amp; Ascolto SWL/SDR • Ai piedi delle Alpi Apuane (Toscana)</p>
     <div class="badges">
         <span class="badge cw">⚡ Main Mode: CW QRP</span>
-        <span class="badge qrp">📡 FT8 &amp; SSB Voice</span>
+        <span class="badge qrp">📡 SWL, FT8 &amp; SSB Voice</span>
         <span class="badge">📍 Locator: JN54</span>
-        <span class="badge">🛠️ 100% Budget, Used &amp; Kit</span>
+        <span class="badge">🛠️ 100% Budget, Used &amp; Maker</span>
     </div>
     <span class="qrz-btn">🔒 Collegamento QRZ.com (Si attiverà al rilascio del nominativo)</span>
 </header>
@@ -107,28 +108,128 @@
         <h2>👤 Chi Sono &amp; La Filosofia della Stazione</h2>
         <p>
             Benvenuti nella pagina della mia stazione radioamatoriale! Opero ai piedi delle <strong>Alpi Apuane</strong> (Locator JN54) 
-            con una passione centrata sul <strong>CW (telegrafia) in QRP</strong>, affiancata dai modi digitali come l'<strong>FT8</strong> 
-            e da collegamenti in <strong>SSB Voice</strong>.
+            con una passione centrata sul <strong>CW (telegrafia) in QRP</strong>, affiancata dai modi digitali come l'<strong>FT8</strong>, 
+            dai collegamenti in <strong>SSB Voice</strong> e da un'intensa attività di radioascolto <strong>SWL</strong>.
         </p>
         <p>
             La mia filosofia è semplice: dimostrare che la vera magia della radio nasce dall'ingegno, dall'ascolto attento e 
             dalla sperimentazione con pochi Watt. L'intera stazione è costruita selezionando apparati cinesi dal grande rapporto 
-            qualità/prezzo, occasioni dell'usato scovate su <em>Subito.it</em> e progetti in kit.
+            qualità/prezzo, occasioni dell'usato scovate su <em>Subito.it</em> e progetti in kit/stampa 3D.
         </p>
         <div class="bio-placeholder">
             <strong>✍️ La mia storia (Sezione in aggiornamento):</strong> Qui aggiungerò presto il racconto personale 
             di come è nata la mia passione per la radio, il percorso verso la patente e le prime esperienze in aria.
         </div>
     </div>
+    <div class="card" id="swl">
+        <h2>🎧 Stazione SWL &amp; Parco Ricevitori SDR</h2>
+        <p>
+            Il cuore dell'attività di ascolto (Short Wave Listening) e monitoraggio digitale della stazione è affidato a una batteria 
+            di ricevitori <strong>Software Defined Radio (SDR)</strong> di ultima generazione abbinati ad antenne dedicate per coprire 
+            dalle onde lunghe fino alle microonde:
+        </p>
 
+        <div class="grid-2">
+            <div>
+                <h3>Ricevitori SDR &amp; Modifiche 3D</h3>
+                <ul class="gear-list">
+                    <li>
+                        <strong>SDRplay RSP1B (1 kHz - 2 GHz, 14-bit)</strong>
+                        <span>Il ricevitore di punta per le bande HF e il decoding CW/FT8 ad alta dinamica, alloggiato su una <strong>base personalizzata scaricata da Cults.com e stampata in 3D</strong> per stabilità e ordine sulla scrivania.</span>
+                    </li>
+                    <li>
+                        <strong>RTL-SDR Blog V4</strong>
+                        <span>Ricevitore SDR con convertitore HF integrato, TCXO ad alta stabilità e filtraggio migliorato, ideale per monitoring continuo e skimming.</span>
+                    </li>
+                    <li>
+                        <strong>Nooelec NESDR SMArt v5</strong>
+                        <span>Chiavetta SDR compatta in alluminio con oscillatore TCXO ultra-preciso (0.5 PPM), dedicata all'ascolto VHF/UHF, satelliti e segnali digitali.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <h3>Parco Antenne Dedicate SWL</h3>
+                <ul class="gear-list">
+                    <li>
+                        <strong>Antenna Discone su Palo</strong>
+                        <span>Antenna omnidirezionale a largabanda installata su palo esterno, perfetta per ricevere senza compromessi tutta la gamma VHF, UHF, banda aerea e servizi.</span>
+                    </li>
+                    <li>
+                        <strong>Antenna Loop Attiva MLA-30+</strong>
+                        <span>Loop magnetica amplificata a basso rumore (500 kHz - 30 MHz), fondamentale per abbattere i disturbi locali in ambiente domestico e ascoltare le bande HF e le onde medie.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <h3 style="margin-top: 1.8rem;">📸 Galleria Dotazione SWL (SDR &amp; Antenne)</h3>
+        <div class="grid-2">
+            <div class="photo-card">
+                <div class="photo-wrapper">
+                    <img src="rsp1b-cults.jpg" alt="SDRplay RSP1B con base 3D Cults.com" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="photo-placeholder" style="display:none;">
+                        <strong>🖨️ SDRplay RSP1B + Base 3D</strong>
+                        <span>Carica la foto come <code>rsp1b-cults.jpg</code></span>
+                    </div>
+                </div>
+                <div class="photo-caption">
+                    <strong>SDRplay RSP1B su Base Cults.com</strong>
+                    Il ricevitore SDR principale montato sul supporto stampato in 3D.
+                </div>
+            </div>
+
+            <div class="photo-card">
+                <div class="photo-wrapper">
+                    <img src="sdr-chiavette.jpg" alt="Batteria chiavette RTL-SDR V4 e Nooelec SMArt v5" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="photo-placeholder" style="display:none;">
+                        <strong>📡 RTL-SDR V4 &amp; Nooelec v5</strong>
+                        <span>Carica la foto come <code>sdr-chiavette.jpg</code></span>
+                    </div>
+                </div>
+                <div class="photo-caption">
+                    <strong>RTL-SDR Blog V4 &amp; Nooelec NESDR SMArt v5</strong>
+                    Le chiavette SDR dedicate al monitoraggio multi-banda.
+                </div>
+            </div>
+
+            <div class="photo-card">
+                <div class="photo-wrapper">
+                    <img src="antenna-discone.jpg" alt="Antenna Discone su palo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="photo-placeholder" style="display:none;">
+                        <strong>🗼 Antenna Discone su Palo</strong>
+                        <span>Carica la foto come <code>antenna-discone.jpg</code></span>
+                    </div>
+                </div>
+                <div class="photo-caption">
+                    <strong>Antenna Discone su Palo</strong>
+                    Copertura a larga banda VHF/UHF con visuale aperta.
+                </div>
+            </div>
+
+            <div class="photo-card">
+                <div class="photo-wrapper">
+                    <img src="antenna-mla30.jpg" alt="Antenna Loop Attiva MLA-30" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="photo-placeholder" style="display:none;">
+                        <strong>⭕ Loop Attiva MLA-30+</strong>
+                        <span>Carica la foto come <code>antenna-mla30.jpg</code></span>
+                    </div>
+                </div>
+                <div class="photo-caption">
+                    <strong>Loop Magnetica MLA-30+</strong>
+                    Ricezione HF silenziosa e selettiva per bande radioamatoriali e broadcast.
+                </div>
+            </div>
+        </div>
+    </div>
     <div class="grid-2" id="postazioni">
         <div class="card">
             <h2>🖥️ 1. Sala Radio Primaria (Interna)</h2>
             <p>Il centro di controllo digitale della stazione, dedicato al monitoraggio dello spettro, alla propagazione e all'FT8.</p>
             <ul class="gear-list">
-                <li><strong>Batteria di Chiavette SDR</strong><span>Ricevitori RTL-SDR dedicati all'ascolto multi-banda e allo skimming simultaneo.</span></li>
+                <li><strong>Batteria di Chiavette SDR</strong><span>Gestione simultanea di RSP1B, RTL-SDR V4 e Nooelec v5 su diverse bande.</span></li>
                 <li><strong>Monitor Dedicato HamClock</strong><span>Schermo fisso sempre acceso con indici solari, mappa DX, linea del terminatore e MUF.</span></li>
-                <li><strong>Postazione Multi-PC</strong><span>PC fissi e portatili configurati per WSJT-X (FT8), logbook digitale e allenamento CW.</span></li>
+                <li><strong>Postazione Multi-PC</strong><span>PC fissi e portatili configurati per WSJT-X (FT8), SDRconnect/SDR# e allenamento CW.</span></li>
             </ul>
         </div>
 
@@ -141,30 +242,30 @@
             </ul>
         </div>
     </div>
+
     <div class="card" id="attrezzatura">
-        <h2>🎛️ Attrezzatura &amp; Accessori in Stazione</h2>
+        <h2>📻 Palmari, Scanner &amp; Informatica in Stazione</h2>
         <div class="grid-2">
             <div>
-                <h3>Apparati &amp; Ricevitori</h3>
+                <h3>Ricetrasmettitori Palmari &amp; Scanner</h3>
                 <ul class="gear-list">
-                    <li><strong>Baofeng K5 / KV5</strong><span>Ricetrasmettitore palmare multibanda per l'attività locale sui ponti apuani e i test rapidi dal balcone.</span></li>
-                    <li><strong>Icom IC-R5</strong><span>Ricevitore scanner palmare a larga banda (0.15 - 1309 MHz), compagno insostituibile per il monitoring.</span></li>
-                    <li><strong>Parco Chiavette RTL-SDR USB</strong><span>Ricevitori Software Defined per analisi dello spettro HF/VHF/UHF e decodifica digitale su PC.</span></li>
+                    <li><strong>Baofeng K5 / KV5</strong><span>Ricetrasmettitore palmare multibanda per l'attività locale sui ponti apuani e i test sul campo.</span></li>
+                    <li><strong>Baofeng UV-5R Mini</strong><span>Versione compatta e tascabile dell'intramontabile bibanda VHF/UHF, sempre pronto per il portatile e il balcone.</span></li>
+                    <li><strong>Icom IC-R5</strong><span>Storico ricevitore scanner palmare a larga banda (0.15 - 1309 MHz), compagno insostituibile per il monitoring rapido.</span></li>
                 </ul>
             </div>
             <div>
-                <h3>Accessori, Informatica &amp; Antenne</h3>
+                <h3>Informatica &amp; Accessori di Stazione</h3>
                 <ul class="gear-list">
                     <li><strong>Display HamClock Dedicato</strong><span>Monitor dedicato esclusivamente alla telemetria solare e alle condizioni di propagazione in tempo reale.</span></li>
                     <li><strong>Postazione Multi-PC (Fissi &amp; Portatili)</strong><span>Computer dedicati al controllo delle chiavette SDR, al logging e alla decodifica dei modi digitali.</span></li>
-                    <li><strong>Cavi, Adattatori &amp; Antenne Portatili</strong><span>Set di adattatori SMA/BNC, antenne telescopiche e stilo bibanda per palmari e chiavette SDR.</span></li>
+                    <li><strong>Cavi, Adattatori &amp; Bias-Tee</strong><span>Set di cavi coassiali a bassa perdita, adattatori SMA/BNC e alimentatori Bias-Tee per le antenne attive.</span></li>
                 </ul>
             </div>
         </div>
     </div>
-
     <div class="card" id="galleria">
-        <h2>📸 Galleria delle Postazioni</h2>
+        <h2>📸 Galleria delle Due Sale Radio</h2>
         <div class="grid-2">
             <div class="photo-card">
                 <div class="photo-wrapper">
@@ -200,8 +301,17 @@
         <h2>🚀 Progetti &amp; Ampliamento della Stazione</h2>
         <div class="project-item">
             <div class="project-header">
-                <span class="project-title">1. Ricetrasmettitore HF QRP Multibanda (CW / FT8 / SSB)</span>
-                <span class="tag next">Prossimo Obiettivo</span>
+                <span class="project-title">1. Acquisto NanoVNA (Analizzatore Vettoriale di Reti)</span>
+                <span class="tag next">Strumento Maker</span>
+            </div>
+            <p style="margin:0; color: var(--text-muted); font-size: 0.94rem;">
+                Indispensabile per tarare le antenne sul balcone e avere un misuratore di induttanze preciso per avvolgere bobine, balun e filtri.
+            </p>
+        </div>
+        <div class="project-item">
+            <div class="project-header">
+                <span class="project-title">2. Ricetrasmettitore HF QRP Multibanda (CW / FT8 / SSB)</span>
+                <span class="tag plan">Prossimo Obiettivo</span>
             </div>
             <p style="margin:0; color: var(--text-muted); font-size: 0.94rem;">
                 Ricerca di un apparato HF QRP compatto (usato su <em>Subito.it</em> o modelli cinesi stile uSDX / Xiegu / QMX) per FT8 in sala primaria e CW/SSB sul balcone.
@@ -209,24 +319,19 @@
         </div>
         <div class="project-item">
             <div class="project-header">
-                <span class="project-title">2. Sistema di Antenne Filari &amp; Portatili da Balcone</span>
-                <span class="tag plan">In Studio</span>
+                <span class="project-title">3. Antenne Filari, Kit &amp; Autocostruzione</span>
+                <span class="tag diy">Laboratorio</span>
             </div>
             <p style="margin:0; color: var(--text-muted); font-size: 0.94rem;">
-                Messa a punto di antenne filari leggere (EFHW, dipoli risonanti o verticali) ottimizzate per gli spazi del balcone con accordatore QRP manuale.
+                Costruzione di antenne EFHW/dipoli da balcone, balun su toroidi e tasti telegrafici fatti in casa.
             </p>
         </div>
-        <div class="project-item">
-            <div class="project-header">
-                <span class="project-title">3. Ramo Autocostruzione, Kit Elettronici &amp; Tasti CW</span>
-                <span class="tag diy">Sezione Futura Dedicata</span>
-            </div>
-            <p style="margin:0; color: var(--text-muted); font-size: 0.94rem;">
-                Assemblaggio di kit QRP, balun/unun per antenne filari, filtri passabanda e realizzazione di tasti telegrafici autocostruiti.
-            </p>
+        <div style="text-align: center; margin-top: 1.5rem;">
+            <a href="progetti.html" style="display: inline-block; background: #38bdf8; color: #060b19; font-weight: 800; text-decoration: none; padding: 12px 24px; border-radius: 10px; font-size: 0.95rem;">
+                🛠️ Apri la Sottopagina Progetti &amp; Guida NanoVNA →
+            </a>
         </div>
     </div>
-
     <div class="card" id="qsl">
         <h2>✉️ Cartolina QSL &amp; Raccolta Collegamenti</h2>
         <p>Confermo tutti i collegamenti QRP, CW, FT8, SSB e i rapporti d'ascolto (SWL) tramite <strong>eQSL.cc</strong>, <strong>LoTW</strong>, <strong>QRZ Logbook</strong> e cartolina diretta.</p>
@@ -261,9 +366,10 @@
 </div>
 
 <footer>
-    73 • QRP CW / FT8 / SSB Station • Ai piedi delle Alpi Apuane (JN54)
+    73 • QRP CW / FT8 / SSB &amp; SWL Station • Ai piedi delle Alpi Apuane (JN54)
 </footer>
 
 </body>
 </html>
+
 
