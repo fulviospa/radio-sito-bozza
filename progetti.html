@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progetti, Ampliamenti &amp; Laboratorio NanoVNA</title>
+    <script>
+    const DIDASCALIE_COLLINEARE = {
+        1: "Progettazione CAD della staffa su FreeCAD",
+        2: "Dettaglio quote e incastri per il cavalletto",
+        3: "Stampa 3D della staffa in corso",
+        4: "La staffa finita appena tolta dal piatto di stampa",
+        5: "Preparazione del cavo coassiale Messi & Paoloni Ultraflex 7"
+    };
+    </script>
+    <style>
+        :root { --bg-dark: #060b19; --bg-gradient: radial-gradient(circle at 50% 0%, #172554 0%, #060b19 60%); --card-bg: rgba(15, 23, 42, 0.85); --card-border: rgba(56, 189, 248, 0.25); --text-main: #f1f5f9; --text-muted: #94a3b8; --accent-blue: #38bdf8; --accent-amber: #fbbf24; --accent-emerald: #34d399; }
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background-color: var(--bg-dark); background-image: var(--bg-gradient); color: var(--text-main); margin: 0; padding: 0; line-height: 1.65; }
+        .top-nav { background: rgba(6, 11, 25, 0.9); border-bottom: 1px solid var(--card-border); padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+        .back-btn { color: var(--accent-blue); text-decoration: none; font-weight: 700; font-size: 0.95rem; }
+        header { padding: 3rem 1.5rem 2rem; text-align: center; border-bottom: 1px solid rgba(56, 189, 248, 0.2); }
+        h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin: 0; color: #ffffff; }
+        .subtitle { color: var(--text-muted); max-width: 650px; margin: 0.6rem auto 0; }
+        .container { max-width: 960px; margin: 2rem auto; padding: 0 1.5rem; }
+        .card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 2rem; margin-bottom: 2rem; box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.6); }
+        h2 { color: var(--accent-blue); font-size: 1.35rem; margin-top: 0; border-bottom: 1px solid rgba(148, 163, 184, 0.15); padding-bottom: 0.6rem; }
+        h3 { color: var(--accent-amber); font-size: 1.1rem; margin-top: 1.5rem; margin-bottom: 0.6rem; }
+        .maker-note { background: rgba(251, 191, 36, 0.1); border-left: 4px solid var(--accent-amber); padding: 1rem 1.2rem; border-radius: 0 10px 10px 0; color: #fef3c7; margin: 1.2rem 0; }
+        ol.steps { padding-left: 1.3rem; margin: 0; }
+        ol.steps li { margin-bottom: 0.8rem; color: #e2e8f0; }
+        ol.steps strong { color: var(--accent-emerald); }
+        .proj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin-top: 1.5rem; }
+        @media (max-width: 768px) { .proj-grid { grid-template-columns: 1fr; } }
+        .proj-photo { background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 12px; overflow: hidden; }
+        .proj-photo img { width: 100%; height: 230px; object-fit: cover; display: block; }
+        .proj-empty { height: 230px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1rem; text-align: center; color: #64748b; background: #0b1324; font-size: 0.9rem; }
+        .proj-cap { padding: 0.85rem 1rem; font-size: 0.88rem; color: #94a3b8; border-top: 1px solid rgba(148, 163, 184, 0.15); }
+        .proj-cap strong { color: #f8fafc; display: block; margin-bottom: 2px; }
+        footer { text-align: center; padding: 2rem 1rem; color: var(--text-muted); font-size: 0.9rem; border-top: 1px solid rgba(56, 189, 248, 0.15); }
+    </style>
+</head>
+<body>
+<div class="top-nav">
+    <a href="index.html" class="back-btn">← Torna alla Stazione Principale</a>
+    <span style="color: var(--text-muted); font-size: 0.85rem;">Laboratorio &amp; Ampliamenti</span>
+</div>
+<header>
+    <h1>🛠️ Progetti, Kit &amp; Laboratorio Strumenti</h1>
+    <p class="subtitle">Diario tecnico degli ampliamenti della stazione, autocostruzione e misure RF</p>
+</header>
+
+<div class="container">
+    <div class="card" id="collineare-144">
+        <h2>📡 Progetto in Corso: Antenna Collineare 144 MHz "Volante" su Cavalletto</h2>
+        <p>Per massimizzare il rendimento in VHF (2 metri) sia dal balcone sia nelle uscite portatili senza installazioni fisse, sto costruendo un'<strong>antenna collineare per i 144 MHz "volante"</strong>, smontabile in pochi secondi e installata su un comune <strong>cavalletto fotografico</strong>.</p>
+        <ul style="color: #e2e8f0; padding-left: 1.3rem; line-height: 1.7;">
+            <li><strong>Meccanica su misura con FreeCAD &amp; Stampa 3D:</strong> La staffa di supporto che unisce l'antenna alla testa del cavalletto è stata interamente disegnata al CAD in <em>FreeCAD</em> e stampata in 3D, garantendo rigidità meccanica, isolamento elettrico e perfetto allineamento verticale.</li>
+            <li><strong>Cavo Coassiale Ultraflex 7:</strong> Gli elementi radianti e i tratti di sfasamento sono realizzati con cavo coassiale <em>Messi &amp; Paoloni Ultraflex 7</em> (7,3 mm), scelto per la bassissima perdita e la straordinaria flessibilità meccanica.</li>
+            <li><strong>Taratura finale al NanoVNA:</strong> Verifica del punto di risonanza esatto sui 144.000 - 146.000 MHz e ottimizzazione del ROS (SWR).</li>
+        </ul>
+
+        <h3>📸 Diario Fotografico Completo della Costruzione (30 Fasi)</h3>
+        <div class="proj-grid" id="galleria-collineare"></div>
+        <script>
+            const grid = document.getElementById('galleria-collineare');
+            for (let i = 1; i <= 30; i++) {
+                const testo = DIDASCALIE_COLLINEARE[i] || "Dettaglio lavorazione staffa FreeCAD 3D / cavo Ultraflex 7.";
+                grid.innerHTML += `
+                <div class="proj-photo">
+                    <img src="collineare-${i}.jpg" alt="Fase ${i}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="proj-empty" style="display:none;"><strong>📷 Foto Fase ${i}</strong><span>Carica come <code>collineare-${i}.jpg</code></span></div>
+                    <div class="proj-cap"><strong>Fase ${i} • Collineare 144 MHz</strong>${testo}</div>
+                </div>`;
+            }
+        </script>
+    </div>
+    <div class="card">
+        <h2>🔬 Step 1 Laboratorio: Il NanoVNA in Stazione</h2>
+        <p>Il primo passo per potenziare il banco misure è l'acquisto di un <strong>NanoVNA</strong> (analizzatore vettoriale di reti portatile).</p>
+        <div class="maker-note">
+            <strong>💡 Perché è vitale per noi Maker:</strong><br>
+            Chi autocostruisce antenne, balun, filtri passabanda o accordatori QRP sa bene che avvolgere bobine "a occhio" non basta: <strong>noi maker abbiamo bisogno di un misuratore di induttanze preciso</strong> (e di capacità/impedenza) per sapere al microHenry (&#181;H) esatto cosa abbiamo realizzato sul toroide prima ancora di dare potenza con la radio!
+        </div>
+        <h3>Procedura 1: Come analizzare un'Antenna (SWR e Risonanza)</h3>
+        <ol class="steps">
+            <li><strong>Imposta la frequenza (STIMULUS):</strong> Seleziona <em>STIMULUS > START</em> e <em>STOP</em> inserendo la banda da testare (es. <code>144.000 MHz</code> - <code>146.000 MHz</code>).</li>
+            <li><strong>Calibra lo strumento:</strong> Vai su <em>CAL > RESET > CALIBRATE</em>. Avvita su <strong>CH0 (S11)</strong> i tappi <em>OPEN</em>, <em>SHORT</em> e <em>LOAD (50 Ohm)</em> in ordine, poi salva su <em>DONE > SAVE 0</em>.</li>
+            <li><strong>Collega e misura:</strong> Collega il cavo dell'antenna a <strong>CH0</strong>, imposta <em>FORMAT > SWR</em> e sposta il Marker sul punto più basso per leggere frequenza di risonanza e ROS.</li>
+        </ol>
+        <h3>Procedura 2: Come misurare Induttanze (Bobine e Toroidi) con precisione</h3>
+        <ol class="steps">
+            <li><strong>Imposta banda e calibra:</strong> Imposta <em>STIMULUS</em> (es. <code>1 MHz - 30 MHz</code>) e calibra <em>OPEN / SHORT / LOAD</em> direttamente sui morsetti di misura collegati a <strong>CH0</strong>.</li>
+            <li><strong>Attiva la Carta di Smith:</strong> Seleziona <em>DISPLAY > FORMAT > SMITH</em> e collega i due capi della bobina/toroide tra polo centrale e massa di <strong>CH0</strong>.</li>
+            <li><strong>Leggi gli Henry:</strong> Posiziona il Marker sulla frequenza di lavoro: nella metà superiore della Carta di Smith leggerai il valore preciso in <strong>&#181;H</strong> o <strong>nH</strong>!</li>
+        </ol>
+    </div>
+</div>
+<footer>73 • Laboratorio Maker &amp; Progetti QRP • Ai piedi delle Alpi Apuane (JN54)</footer>
+</body>
+</html>
