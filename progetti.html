@@ -96,6 +96,53 @@
         </ol>
     </div>
 </div>
+    <script>
+    const DIDASCALIE_HAMCLOCK = {
+        1: "Il Raspberry Pi pronto per l'installazione",
+        2: "Configurazione sistema operativo e compilazione HamClock",
+        3: "Primo avvio e impostazione coordinate JN54",
+        4: "Posizionamento del monitor dedicato nella sala primaria",
+        5: "Dettaglio mappa VOACAP e indici solari attivi"
+    };
+    </script>
+
+    <div class="card" id="hamclock-rpi">
+        <h2>🖥️ Progetto &amp; Guida: HamClock su Raspberry Pi + Corso VOACAP</h2>
+        <p>
+            Nella Sala Radio Primaria ho dedicato un intero monitor gestito da un <strong>Raspberry Pi</strong> su cui gira 
+            <strong>HamClock</strong> (di WB0OEW): una vera centrale di controllo della propagazione ionosferica attiva 24 ore su 24.
+        </p>
+        <h3>📚 Mini-Corso: Come leggere le mappe di propagazione VOACAP</h3>
+        <p style="color: #e2e8f0;">
+            Il cuore di HamClock per chi opera in <strong>CW QRP</strong> e <strong>FT8</strong> è la previsione <strong>VOACAP</strong> 
+            (<em>Voice of America Coverage Analysis Program</em>), che calcola in tempo reale dove può arrivare il tuo segnale partendo dal Locator <strong>JN54</strong>:
+        </p>
+        <ul style="color: #e2e8f0; padding-left: 1.3rem; line-height: 1.7;">
+            <li><strong>La Scala Colori (Affidabilità del collegamento):</strong> La mappa mondiale si colora in base alla percentuale di probabilità (REL) di chiudere un QSO sulla banda e potenza impostate (es. 5W CW). Le zone <strong>rosse/arancioni (70-100%)</strong> indicano apertura piena e segnale forte; il <strong>verde/giallo (30-60%)</strong> indica apertura buona per CW e FT8; le zone <strong>blu o trasparenti</strong> indicano banda chiusa verso quell'area.</li>
+            <li><strong>Impostazione Potenza e Modo:</strong> Impostando su HamClock i tuoi Watt reali (es. <code>5W</code> QRP) e il modo (<code>CW</code> o <code>FT8</code>), VOACAP adatta la mappa esattamente alle tue possibilità operative.</li>
+            <li><strong>La Linea del Terminatore (Grayline):</strong> È la fascia crepuscolare che separa il giorno dalla notte sul planisfero. Lungo questa linea l'attenuazione dello strato D crolla: è il momento d'oro per fare collegamenti DX intercontinentali in QRP sulle bande basse (40m e 20m).</li>
+        </ul>
+        <h3>☀️ Guida Rapida ai Numeri chiave sullo schermo</h3>
+        <ul style="color: #e2e8f0; padding-left: 1.3rem; line-height: 1.7;">
+            <li><strong>SFI (Solar Flux Index):</strong> Misura l'attività solare. Più è alto (<strong>sopra 120-150</strong>), più la ionosfera è ionizzata e si aprono le bande alte (<strong>20m, 15m, 10m</strong>) per i DX diurni. Sotto 80-90 convengono 40m e 80m.</li>
+            <li><strong>Indice K (K-Index, da 0 a 9) &amp; Indice A:</strong> Misurano le tempeste geomagnetiche. Per chi fa QRP il valore ideale è <strong>K = 0, 1 o 2</strong> (e <strong>A sotto 10</strong>): significa campo magnetico calmo e bande silenziose. Se <strong>K sale a 4 o più</strong>, è in corso una tempesta geomagnetica che assorbe i segnali HF.</li>
+            <li><strong>MUF (Maximum Usable Frequency):</strong> Indica la frequenza massima utilizzabile in quel preciso momento tra la tua stazione e un punto target. Se la MUF verso il Giappone segna <code>21.5 MHz</code>, significa che i 15 metri sono aperti, mentre i 10 metri (28 MHz) sono ancora sopra la frequenza limite.</li>
+        </ul>
+        <h3>📸 Galleria Allestimento Raspberry Pi &amp; Schermate HamClock (15 Foto)</h3>
+        <div class="proj-grid" id="galleria-hamclock"></div>
+        <script>
+            const gridHc = document.getElementById('galleria-hamclock');
+            for (let i = 1; i <= 15; i++) {
+                const testoHc = DIDASCALIE_HAMCLOCK[i] || "Dettaglio installazione Raspberry Pi / schermata VOACAP HamClock.";
+                gridHc.innerHTML += `
+                <div class="proj-photo">
+                    <img src="hamclock-${i}.jpg" alt="HamClock Fase ${i}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="proj-empty" style="display:none;"><strong>🖥️ Foto HamClock ${i}</strong><span>Carica come <code>hamclock-${i}.jpg</code></span></div>
+                    <div class="proj-cap"><strong>Step ${i} • Raspberry Pi HamClock</strong>${testoHc}</div>
+                </div>`;
+            }
+        </script>
+    </div>
 <footer>73 • Laboratorio Maker &amp; Progetti QRP • Ai piedi delle Alpi Apuane (JN54)</footer>
 </body>
 </html>
