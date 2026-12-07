@@ -229,9 +229,7 @@
     document.getElementById('qsl-card-loc').textContent = C.locator + ' • QRP';
     document.getElementById('txt-bio').textContent = C.la_mia_bio;
     document.getElementById('hdr-qrz').innerHTML = C.in_standby
-        ? `<span class="qrz-btn">🔒 Collegamento QRZ.com (Si attiverà al rilascio del nominativo)</span>`
-        : `<a href="https://qrz.com{C.nominativo}" target="_blank" class="qrz-btn active">Vai alla mia scheda su QRZ.com ↗</a>`;
-
+    <a href="https://qrz.com" target="_blank" class="qrz-btn active">Vai alla mia scheda su QRZ.com ↗</a>
     const fillList = (id, arr) => document.getElementById(id).innerHTML = arr.map(i => `<li><strong>${i.nome}</strong><span>${i.desc}</span></li>`).join('');
     fillList('lista-sdr', C.ricevitori_sdr);
     fillList('lista-antenne-swl', C.antenne_swl);
