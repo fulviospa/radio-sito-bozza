@@ -4,15 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>IU5XRJ • Stazione QRP, CW, FT8, SSB &amp; SWL/SDR • Alpi Apuane</title>
-    <meta name="description" content="Stazione radioamatoriale IU5XRJ (Locator JN54ad) a Postrela di Fosdinovo, ai piedi delle Alpi Apuane: CW QRP, FT8, SSB Voice, ascolto SWL/SDR e progetti maker.">
-    <meta name="keywords" content="IU5XRJ, radioamatore, QRP, CW, FT8, SSB, SWL, SDR, SDRplay RSP1B, JN54ad, Alpi Apuane, Fosdinovo, NanoVNA">
+    <meta name="description" content="Stazione radioamatoriale IU5XRJ (Locator JN54ad) a Postrela di Fosdinovo, ai piedi delle Alpi Apuane: CW QRP, FT8, SSB Voice, ascolto SWL/SDR, conferme QSL su LoTW e progetti maker.">
+    <meta name="keywords" content="IU5XRJ, radioamatore, LoTW, QSL, QRP, CW, FT8, SSB, SWL, SDR, SDRplay RSP1B, JN54ad, Alpi Apuane, Fosdinovo, NanoVNA">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://fulviospa.github.io/radio-sito-bozza/">
 
     <!-- Open Graph per anteprima link -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="IU5XRJ • Stazione QRP, CW, FT8, SSB &amp; SWL/SDR">
-    <meta property="og:description" content="Stazione radioamatoriale IU5XRJ (JN54ad) ai piedi delle Alpi Apuane: CW QRP, FT8, SSB, ascolto SWL/SDR e autocostruzione.">
+    <meta property="og:description" content="Stazione radioamatoriale IU5XRJ (JN54ad) ai piedi delle Alpi Apuane: CW QRP, FT8, SSB, conferme QSL via LoTW e ascolto SWL/SDR.">
     <meta property="og:url" content="https://fulviospa.github.io/radio-sito-bozza/">
     <meta property="og:image" content="https://fulviospa.github.io/radio-sito-bozza/balcone-apuane.jpg">
 
@@ -24,7 +24,7 @@
       "name": "Stazione Radioamatoriale IU5XRJ",
       "alternateName": "IU5XRJ - JN54ad",
       "url": "https://fulviospa.github.io/radio-sito-bozza/",
-      "description": "Stazione radioamatoriale IU5XRJ a Postrela di Fosdinovo (JN54ad), Alpi Apuane: CW QRP, FT8, SSB Voice e ascolto SWL/SDR.",
+      "description": "Stazione radioamatoriale IU5XRJ a Postrela di Fosdinovo (JN54ad), Alpi Apuane: CW QRP, FT8, SSB Voice, QSL via LoTW e ascolto SWL/SDR.",
       "author": {
         "@type": "Person",
         "name": "IU5XRJ",
@@ -76,6 +76,13 @@
         foto_shack: [
             { file: "sala-primaria.jpg", titolo: "Sala Radio Primaria (Interna)", desc: "Chiavette SDR, PC di stazione e monitor dedicato HamClock." },
             { file: "balcone-apuane.jpg", titolo: "Sala Radio Secondaria (Balcone)", desc: "Panoramica dalla postazione QRP con vista sulle Alpi Apuane." }
+        ],
+
+        servizi_qsl: [
+            { nome: "LoTW (ARRL Logbook of The World)", desc: "Canale principale per tutte le conferme QSL di IU5XRJ (CW QRP, FT8, SSB) con caricamento regolare dei log.", url: "https://lotw.arrl.org/", badge: "QSL Principale • LoTW", principale: true },
+            { nome: "QRZ.com Logbook", desc: "Scheda stazione ufficiale IU5XRJ e logbook sincronizzato con LoTW.", url: "https://www.qrz.com/db/IU5XRJ", badge: "Scheda & Log", principale: false },
+            { nome: "eQSL.cc", desc: "Conferme elettroniche e rapporti d'ascolto SWL.", url: "https://www.eqsl.cc/", badge: "QSL Elettronica / SWL", principale: false },
+            { nome: "Club Log", desc: "Verifica collegamenti, band slot e richieste QSL.", url: "https://clublog.org/", badge: "Log & Ricerca", principale: false }
         ],
 
         qsl_ricevute: [],
@@ -345,6 +352,53 @@
             color: var(--accent-amber);
             border: 1px solid rgba(251, 191, 36, 0.4);
         }
+        .tag.lotw {
+            background: rgba(52, 211, 153, 0.18);
+            color: var(--accent-emerald);
+            border: 1px solid rgba(52, 211, 153, 0.45);
+        }
+        .qsl-services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin: 1.2rem 0 1.8rem;
+        }
+        .qsl-service-card {
+            background: rgba(15, 23, 42, 0.78);
+            border: 1px solid rgba(56, 189, 248, 0.24);
+            border-radius: 12px;
+            padding: 1rem 1.1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 0.7rem;
+        }
+        .qsl-service-card.primary {
+            border-color: rgba(52, 211, 153, 0.55);
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(6, 78, 59, 0.32));
+        }
+        .qsl-service-card strong {
+            color: #ffffff;
+            font-size: 1rem;
+            display: block;
+        }
+        .qsl-service-card p {
+            margin: 0.25rem 0 0;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            line-height: 1.45;
+        }
+        .qsl-service-link {
+            align-self: flex-start;
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-size: 0.86rem;
+            font-weight: 700;
+        }
+        .qsl-service-card.primary .qsl-service-link {
+            color: var(--accent-emerald);
+        }
+        .qsl-service-link:hover { text-decoration: underline; }
         .qsl-preview {
             position: relative;
             max-width: 560px;
@@ -425,7 +479,7 @@
         <li><a href="#attrezzatura">Palmari &amp; Accessori</a></li>
         <li><a href="#galleria">Foto Shack</a></li>
         <li><a href="#progetti">Progetti &amp; VNA</a></li>
-        <li><a href="#qsl">Cartoline QSL</a></li>
+        <li><a href="#qsl">QSL &amp; LoTW</a></li>
     </ul>
 </nav>
 
@@ -436,7 +490,7 @@
     <p class="subtitle">Stazione CW QRP, FT8, SSB Voice &amp; Ascolto SWL/SDR • <span id="hdr-zona"></span></p>
     <div class="badges">
         <span class="badge cw">⚡ Main Mode: CW QRP</span>
-        <span class="badge qrp">📡 SWL, FT8 &amp; SSB Voice</span>
+        <span class="badge qrp">✅ QSL: LoTW • QRZ.com</span>
         <span class="badge" id="hdr-loc"></span>
         <span class="badge">🛠️ 100% Budget, Used &amp; Maker</span>
     </div>
@@ -519,8 +573,12 @@
     </div>
 
     <div class="card" id="qsl">
-        <h2>✉️ Cartolina QSL &amp; Raccolta Collegamenti</h2>
-        <p>Confermo tutti i collegamenti QRP, CW, FT8, SSB e i rapporti d'ascolto (SWL) tramite <strong>eQSL.cc</strong>, <strong>LoTW</strong>, <strong>QRZ Logbook</strong> e cartolina diretta.</p>
+        <h2>✉️ Cartoline QSL &amp; Conferme su LoTW</h2>
+        <p>Confermo tutti i collegamenti <strong>QRP</strong>, <strong>CW</strong>, <strong>FT8</strong> e <strong>SSB</strong> principalmente tramite <strong>LoTW (Logbook of The World)</strong>, oltre a <strong>QRZ.com Logbook</strong>, <strong>eQSL.cc</strong> (anche per rapporti SWL) e cartolina diretta.</p>
+
+        <h3>🌐 Portali QSL e Logbook Utilizzati</h3>
+        <div class="qsl-services-grid" id="grid-servizi-qsl"></div>
+
         <div class="qsl-preview">
             <img src="balcone-apuane.jpg" alt="Cartolina QSL Alpi Apuane" onerror="this.style.display='none';">
             <div class="qsl-overlay">
@@ -533,10 +591,11 @@
                 </div>
                 <div class="qsl-bottom">
                     <span>🏔️ Vista Alpi Apuane • Toscana</span>
-                    <span>CW QRP • FT8 • SSB</span>
+                    <span>QSL via LoTW • CW QRP • FT8 • SSB</span>
                 </div>
             </div>
         </div>
+
         <div class="grid-2">
             <div class="qsl-gallery-box"><h3>📥 QSL Ricevute (RX / DX)</h3><div id="box-qsl-rx"></div></div>
             <div class="qsl-gallery-box"><h3>📤 QSL Inviate (TX / SWL)</h3><div id="box-qsl-tx"></div></div>
@@ -544,7 +603,7 @@
     </div>
 </div>
 
-<footer>73 • IU5XRJ • QRP CW / FT8 / SSB &amp; SWL Station • <span id="ftr-zona"></span></footer>
+<footer>73 • IU5XRJ • QSL via LoTW • QRP CW / FT8 / SSB &amp; SWL Station • <span id="ftr-zona"></span></footer>
 
 <script>
     const C = CONFIGURAZIONE_STAZIONE;
@@ -552,13 +611,13 @@
 
     document.getElementById('hdr-call').textContent = C.nominativo;
     document.getElementById('center-call').textContent = C.nominativo;
-    document.getElementById('center-call-info').textContent = `${C.zona} • Grid Locator ${C.locator} • CW QRP / FT8 / SSB / SWL`;
+    document.getElementById('center-call-info').textContent = `${C.zona} • Grid Locator ${C.locator} • QSL via LoTW`;
     document.getElementById('center-qrz-link').href = qrzHref;
     document.getElementById('qsl-card-call').textContent = C.nominativo;
     document.getElementById('hdr-zona').textContent = C.zona;
     document.getElementById('ftr-zona').textContent = `${C.zona} (${C.locator})`;
     document.getElementById('hdr-loc').textContent = `📍 Locator: ${C.locator}`;
-    document.getElementById('qsl-card-loc').textContent = `${C.locator} • QRP`;
+    document.getElementById('qsl-card-loc').textContent = `${C.locator} • LoTW`;
     document.getElementById('txt-bio').textContent = C.la_mia_bio;
     document.getElementById('hdr-qrz').innerHTML = `<a href="${qrzHref}" target="_blank" rel="noopener noreferrer" class="qrz-btn">Vai alla mia scheda su QRZ.com ↗</a>`;
 
@@ -588,13 +647,27 @@
     fillPhotos('grid-foto-swl', C.foto_swl);
     fillPhotos('grid-foto-shack', C.foto_shack);
 
+    const renderQslServices = (id, arr) => {
+        document.getElementById(id).innerHTML = arr.map(s => `
+            <div class="qsl-service-card ${s.principale ? 'primary' : ''}">
+                <div>
+                    <span class="tag ${s.principale ? 'lotw' : 'next'}" style="margin-bottom: 0.45rem; display: inline-block;">${s.badge}</span>
+                    <strong>${s.nome}</strong>
+                    <p>${s.desc}</p>
+                </div>
+                <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="qsl-service-link">Apri ${s.nome} ↗</a>
+            </div>
+        `).join('');
+    };
+    renderQslServices('grid-servizi-qsl', C.servizi_qsl);
+
     const fillQsl = (id, arr, emptyMsg) => {
         document.getElementById(id).innerHTML = arr.length === 0
             ? `<div class="qsl-empty">${emptyMsg}</div>`
             : arr.map(q => `<div style="margin-bottom:1rem; background:#0b1324; padding:8px; border-radius:8px; border:1px solid #334155;"><img src="${q.file}" style="width:100%; border-radius:6px; display:block;"><div style="font-size:0.85rem; color:#f8fafc; margin-top:6px; font-weight:700;">${q.info}</div></div>`).join('');
     };
     fillQsl('box-qsl-rx', C.qsl_ricevute, 'Nessuna cartolina ancora caricata.');
-    fillQsl('box-qsl-tx', C.qsl_inviate, 'Registro in preparazione.');
+    fillQsl('box-qsl-tx', C.qsl_inviate, 'Log caricato regolarmente su LoTW.');
 </script>
 </body>
 </html>
