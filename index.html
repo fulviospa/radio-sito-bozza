@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>IU5XRJ • Stazione QRP, CW, FT8, SSB &amp; SWL/SDR • Alpi Apuane</title>
     <meta name="description" content="Stazione radioamatoriale IU5XRJ (Locator JN54ad) a Postrela di Fosdinovo, ai piedi delle Alpi Apuane: CW QRP, FT8, SSB Voice, ascolto SWL/SDR, conferme QSL su LoTW e progetti maker.">
-    <meta name="keywords" content="IU5XRJ, radioamatore, LoTW, QSL, QRP, CW, FT8, SSB, SWL, SDR, SDRplay RSP1B, JN54ad, Alpi Apuane, Fosdinovo, NanoVNA">
+    <meta name="keywords" content="IU5XRJ, radioamatore, LoTW, QSL, QRP, CW, FT8, SSB, SWL, SDR, SDRplay RSP1B, JN54ad, Alpi Apuane, Fosdinovo, NanoVNA, antenna a nastro 144">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://fulviospa.github.io/radio-sito-bozza/">
 
@@ -76,6 +76,11 @@
         foto_shack: [
             { file: "sala-primaria.jpg", titolo: "Sala Radio Primaria (Interna)", desc: "Chiavette SDR, PC di stazione e monitor dedicato HamClock." },
             { file: "balcone-apuane.jpg", titolo: "Sala Radio Secondaria (Balcone)", desc: "Panoramica dalla postazione QRP con vista sulle Alpi Apuane." }
+        ],
+
+        foto_nastro: [
+            { file: "antenna-nastro-144.jpg", titolo: "Antenna a Nastro VHF 144 MHz", desc: "Realizzazione in piattina per operatività leggera e test sui 2 metri." },
+            { file: "antenna-nastro-dettaglio.jpg", titolo: "Dettaglio Giunzioni & Alimentazione", desc: "Chiusure terminali, punto di alimentazione centrale e verifica al NanoVNA." }
         ],
 
         servizi_qsl: [
@@ -357,6 +362,53 @@
             color: var(--accent-emerald);
             border: 1px solid rgba(52, 211, 153, 0.45);
         }
+        .calc-panel {
+            background: rgba(11, 19, 36, 0.9);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 14px;
+            padding: 1.25rem;
+            margin: 1.2rem 0;
+        }
+        .calc-inputs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .calc-field label {
+            display: block;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 0.35rem;
+        }
+        .calc-field input {
+            width: 100%;
+            padding: 0.55rem 0.7rem;
+            border-radius: 8px;
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            background: #060b19;
+            color: #ffffff;
+            font-size: 0.95rem;
+        }
+        .calc-results {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 0.9rem;
+        }
+        .calc-box {
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            border-radius: 10px;
+            padding: 0.85rem 1rem;
+        }
+        .calc-box .val {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--accent-amber);
+            display: block;
+            margin-top: 0.2rem;
+        }
         .qsl-services-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -478,7 +530,7 @@
         <li><a href="#postazioni">Sale Radio</a></li>
         <li><a href="#attrezzatura">Palmari &amp; Accessori</a></li>
         <li><a href="#galleria">Foto Shack</a></li>
-        <li><a href="#progetti">Progetti &amp; VNA</a></li>
+        <li><a href="#progetti">Progetti &amp; Nastro 144</a></li>
         <li><a href="#qsl">QSL &amp; LoTW</a></li>
     </ul>
 </nav>
@@ -558,15 +610,78 @@
     </div>
 
     <div class="card" id="progetti">
-        <h2>🚀 Progetti &amp; Ampliamento della Stazione</h2>
+        <h2>🚀 Progetti &amp; Antenna a Nastro VHF 144 MHz</h2>
+
         <div class="project-item">
-            <div class="project-header"><span class="project-title">📡 In Costruzione: Collineare 144 MHz "Volante" su Cavalletto</span><span class="tag diy">Maker &amp; 3D</span></div>
+            <div class="project-header">
+                <span class="project-title">📡 In Costruzione: Collineare 144 MHz "Volante" su Cavalletto</span>
+                <span class="tag diy">Maker &amp; 3D</span>
+            </div>
             <p style="margin:0; color: var(--text-muted); font-size: 0.94rem;">Antenna collineare VHF realizzata con cavo <em>Ultraflex 7</em> e staffa progettata su <em>FreeCAD</em> e stampata in 3D.</p>
         </div>
+
+        <div class="project-item" id="antenna-nastro-144">
+            <div class="project-header">
+                <span class="project-title">🎀 Progetto: Antenna a Nastro VHF 144 MHz (Dipolo Ripiegato in Piattina)</span>
+                <span class="tag diy">Calcolo &amp; Lunghezze</span>
+            </div>
+            <p style="margin:0 0 0.8rem; color: var(--text-muted); font-size: 0.94rem;">
+                Realizzazione leggera e arrotolabile per i 2 metri (144–146 MHz). Qui sotto trovi il calcolo per i <strong>due tratti / due dipoli</strong> di riferimento e le istruzioni pratiche di taglio e montaggio.
+            </p>
+
+            <div class="calc-panel">
+                <h3>🧮 Calcolo Lunghezze (Dipolo Ripiegato a Nastro vs Dipolo Semplice)</h3>
+                <div class="calc-inputs">
+                    <div class="calc-field">
+                        <label for="freq-mhz">Frequenza (MHz)</label>
+                        <input type="number" id="freq-mhz" value="145.0" step="0.1" min="140" max="150">
+                    </div>
+                    <div class="calc-field">
+                        <label for="vf-nastro">Fattore Velocità Piattina (VF)</label>
+                        <input type="number" id="vf-nastro" value="0.80" step="0.01" min="0.50" max="0.98">
+                    </div>
+                    <div class="calc-field">
+                        <label for="vf-filo">Fattore Velocità Dipolo Semplice</label>
+                        <input type="number" id="vf-filo" value="0.95" step="0.01" min="0.80" max="0.99">
+                    </div>
+                </div>
+                <div class="calc-results">
+                    <div class="calc-box">
+                        <span style="font-size:0.82rem; color:var(--text-muted);">Nastro (300 Ω) • Lunghezza Totale</span>
+                        <span class="val" id="res-nastro-tot">-- cm</span>
+                    </div>
+                    <div class="calc-box">
+                        <span style="font-size:0.82rem; color:var(--text-muted);">Ciascuno dei 2 Lati Paralleli (Nastro)</span>
+                        <span class="val" id="res-nastro-lato">-- cm</span>
+                    </div>
+                    <div class="calc-box">
+                        <span style="font-size:0.82rem; color:var(--text-muted);">Dipolo Semplice • Lunghezza Totale</span>
+                        <span class="val" id="res-filo-tot">-- cm</span>
+                    </div>
+                    <div class="calc-box">
+                        <span style="font-size:0.82rem; color:var(--text-muted);">Ciascuno dei 2 Bracci (Dipolo Semplice)</span>
+                        <span class="val" id="res-filo-braccio">-- cm</span>
+                    </div>
+                </div>
+            </div>
+
+            <ul class="gear-list" style="margin-top: 0.8rem;">
+                <li><strong>Indicazioni sui 2 lati del dipolo ripiegato a nastro:</strong><span>Taglia la piattina a circa il doppio della lunghezza di un singolo lato (tra i due cortocircuiti), unisci insieme i due conduttori alle due estremità e, su <strong>uno solo dei due lati</strong>, apri il centro per collegare il coassiale (meglio con balun/choke in ferrite).</span></li>
+                <li><strong>Indicazioni sui 2 bracci del dipolo semplice (confronto):</strong><span>Se realizzi un dipolo a mezz'onda diviso in due bracci simmetrici (sinistro e destro) rispetto al centro, ciascun braccio misura circa la metà della lunghezza totale del dipolo semplice e va rifinito con NanoVNA per il minimo ROS.</span></li>
+            </ul>
+
+            <h3 style="margin-top: 1.4rem;">📸 Foto Antenna a Nastro 144 MHz</h3>
+            <div class="grid-2" id="grid-foto-nastro"></div>
+        </div>
+
         <div class="project-item">
-            <div class="project-header"><span class="project-title">1. Acquisto NanoVNA (Analizzatore Vettoriale di Reti)</span><span class="tag next">Strumento Maker</span></div>
+            <div class="project-header">
+                <span class="project-title">1. Acquisto NanoVNA (Analizzatore Vettoriale di Reti)</span>
+                <span class="tag next">Strumento Maker</span>
+            </div>
             <p style="margin:0; color: var(--text-muted); font-size: 0.94rem;">Indispensabile per tarare le antenne sul balcone e avere un misuratore di induttanze preciso per bobine, balun e filtri.</p>
         </div>
+
         <div style="text-align: center; margin-top: 1.5rem;">
             <a href="progetti.html" style="display: inline-block; background: #38bdf8; color: #060b19; font-weight: 800; text-decoration: none; padding: 12px 24px; border-radius: 10px; font-size: 0.95rem;">🛠️ Apri la Sottopagina Progetti (30 Foto Collineare + Guida NanoVNA) →</a>
         </div>
@@ -646,6 +761,30 @@
     };
     fillPhotos('grid-foto-swl', C.foto_swl);
     fillPhotos('grid-foto-shack', C.foto_shack);
+    fillPhotos('grid-foto-nastro', C.foto_nastro);
+
+    const aggiornaCalcoloDipoli = () => {
+        const f = parseFloat(document.getElementById('freq-mhz').value) || 145.0;
+        const vfNastro = parseFloat(document.getElementById('vf-nastro').value) || 0.80;
+        const vfFilo = parseFloat(document.getElementById('vf-filo').value) || 0.95;
+
+        // Lunghezza d'onda in cm: (30000 / f_MHz)
+        const mezzaOndaCm = 15000 / f;
+        const nastroLatoCm = mezzaOndaCm * vfNastro;
+        const nastroTotCm = nastroLatoCm * 2;
+
+        const filoTotCm = mezzaOndaCm * vfFilo;
+        const filoBraccioCm = filoTotCm / 2;
+
+        document.getElementById('res-nastro-tot').textContent = `${nastroTotCm.toFixed(1)} cm`;
+        document.getElementById('res-nastro-lato').textContent = `${nastroLatoCm.toFixed(1)} cm`;
+        document.getElementById('res-filo-tot').textContent = `${filoTotCm.toFixed(1)} cm`;
+        document.getElementById('res-filo-braccio').textContent = `${filoBraccioCm.toFixed(1)} cm`;
+    };
+    ['freq-mhz', 'vf-nastro', 'vf-filo'].forEach(id => {
+        document.getElementById(id).addEventListener('input', aggiornaCalcoloDipoli);
+    });
+    aggiornaCalcoloDipoli();
 
     const renderQslServices = (id, arr) => {
         document.getElementById(id).innerHTML = arr.map(s => `
