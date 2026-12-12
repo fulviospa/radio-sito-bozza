@@ -1,0 +1,75 @@
+name: Sincronizza Log LoTW
+
+on:
+  schedule:
+    - cron: '0 */3 * * *' # Aggiorna ogni 3 ore
+  workflow_dispatch:       # Permette l'avvio manuale con un clic
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Scarica ADIF da LoTW e converti in JSON
+        env:
+          LOTW_USER: ${{ secrets.LOTW_USER }}
+          LOTW_PASS: ${{ secrets.LOTW_PASS }}
+        run: |
+          python3 - << 'EOF'
+          import os, re, json, urllib.request, urllib.parse
+
+          user = os.environ["LOTW_USER"]
+          pwd = os.environ["LOTW_PASS"]
+
+          def fetch_adif(qsl_only):
+              params = urllib.parse.urlencode({
+                  "login": user,
+                  "password": pwd,
+                  "qso_query": "1",
+                  "qso_qsl": "yes" if qsl_only else "no",
+                  "qso_qsldetail": "yes",
+                  "qso_startdate": "2020-01-01"
+              })
+              url = f"https://arrl.org?{params}"
+              req = urllib.request.Request(url, headers={"User-Agent": "IU5XRJ-LogSync/1.0"})
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  return r.read().decode("utf-8", errors="ignore")
+
+          def parse_adif(raw):
+              if "<eoh>" in raw.lower():
+                  raw = re.split(r"<eoh>", raw, flags=re.I)[1]
+              records = re.split(r"<eor>", raw, flags=re.I)
+              out = []
+              for rec in records:
+                  fields = dict((k.upper(), v.strip()) for k, _, v in re.findall(r"<([A-Z0-9_]+):(\d+)(?::[A-Z])?>([^<]*)", rec, flags=re.I))
+                  if "CALL" in fields:
+                      d = fields.get("QSO_DATE", "")
+                      t = fields.get("TIME_ON", "")
+                      out.append({
+                          "call": fields.get("CALL", ""),
+                          "date": f"{d[6:8]}/{d[4:6]}/{d[0:4]}" if len(d) == 8 else d,
+                          "time": f"{t[0:2]}:{t[2:4]}" if len(t) >= 4 else t,
+                          "band": fields.get("BAND", ""),
+                          "mode": fields.get("MODE", ""),
+                          "qsl": fields.get("QSL_RCVD", "N") == "Y",
+                          "grid": fields.get("GRIDSQUARE", "")
+                      })
+              return list(reversed(out))
+
+          all_qso = parse_adif(fetch_adif(False))
+          rx_qsl = [q for q in all_qso if q["qsl"]]
+
+          with open("qso-log.json", "w", encoding="utf-8") as f:
+              json.dump({"inviati": all_qso, "ricevuti": rx_qsl}, f, ensure_ascii=False, indent=2)
+          EOF
+
+      - name: Salva qso-log.json nel repository
+        run: |
+          git config user.name "IU5XRJ Bot"
+          git config user.email "bot@https://github.com"
+          git add qso-log.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Aggiornamento log LoTW" && git push)
